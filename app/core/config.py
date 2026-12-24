@@ -49,6 +49,8 @@ class Settings(BaseSettings):
     ADZUNA_APP_KEY: str = ""
     ADZUNA_COUNTRY: str = "us"
 
+    THEJOBSAPI_KEY: str = ""
+
     # Firecrawl — research program portal scraper (optional)
     # Register free at https://firecrawl.dev — 500 scrapes/month on free tier
     FIRECRAWL_API_KEY: str = ""  # us | gb | de | au | in | ca

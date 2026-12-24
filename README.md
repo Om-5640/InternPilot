@@ -311,6 +311,17 @@ uv sync --all-extras
 uv run alembic upgrade head   # applies all 20 migrations; first one runs CREATE EXTENSION IF NOT EXISTS vector
 ```
 
+#### Optional US internships from The [Jobs API](https://thejobsapi.com/)
+
+**Try with free sample jobs.** Run `uv run python -m app.sources.thejobsapi` to preview internship
+titles from the shared 500 US jobs, refreshed at midnight UTC. The preview needs no login or key,
+uses no account allowance and never writes to the database.
+
+**Connect your account.** Set `THEJOBSAPI_KEY` in the backend environment to include US internships
+in the shared postings on aggregation refresh. Leave it empty to keep this source off. Each refresh
+(including the refresh scripts) can use two requests and up to 40 records. Both count against your
+plan. Full search has a [free 14-day trial](https://thejobsapi.com/pricing), then requires a subscription.
+
 ### 4. Seed demo data
 
 ```bash
