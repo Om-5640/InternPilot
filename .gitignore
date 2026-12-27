@@ -47,3 +47,6 @@ Thumbs.db
 
 # Project-internal assistant config
 CLAUDE.md
+
+# Local RankOps datasets and model registry
+.rankops/

@@ -10,6 +10,7 @@ Design:
 from __future__ import annotations
 
 import logging
+import os
 import uuid
 from datetime import UTC, datetime
 
@@ -21,6 +22,7 @@ from app.llm.embeddings import EMBEDDING_DIM
 from app.models.company import Company
 from app.models.posting import Posting
 from app.models.profile import Profile
+from app.rankops.serve import ranked_feed
 from app.schemas.match import MatchSchema, SkillGapItem
 from app.schemas.posting import coerce_posting_schema
 
@@ -296,8 +298,11 @@ class MatchingService:
                 )
             )
 
-        # Sort by expected_value (default); fall back to same key for any other value
-        matches.sort(key=lambda m: m.expected_value, reverse=True)
+        # Preserve existing default ordering. The optional ranker works before pagination.
+        if os.getenv("RANKOPS_DB"):
+            matches = await ranked_feed(matches, [float(c[2]) for c in candidates], sort)
+        else:
+            matches.sort(key=lambda m: m.expected_value, reverse=True)
 
         total = len(matches)
         start = (page - 1) * limit
