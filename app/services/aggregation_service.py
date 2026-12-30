@@ -30,6 +30,7 @@ from app.sources.greenhouse import GreenhouseSource
 from app.sources.normalize import normalize, normalize_company_name
 from app.sources.remoteok import RemoteOKSource
 from app.sources.remotive import RemotiveSource
+from app.sources.thejobsapi import TheJobsApiSource
 from app.sources.usajobs import USAJobsSource
 
 logger = logging.getLogger(__name__)
@@ -63,6 +64,9 @@ class AggregationService:
                 llm_fn=_india_llm_fn,
             ),
         ]
+
+        if settings.THEJOBSAPI_KEY:
+            sources.append(TheJobsApiSource(settings.THEJOBSAPI_KEY))
 
         # Fetch all sources concurrently; a single failing source must not abort the run
         raw_results = await asyncio.gather(

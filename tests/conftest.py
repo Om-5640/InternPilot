@@ -64,6 +64,7 @@ def _mock_external_sources():
     the mock themselves (the last patch wins, so per-test mocks still work).
     """
     with (
+        patch("app.core.config.settings.THEJOBSAPI_KEY", ""),
         patch(
             "app.sources.firecrawl_india.IndiaFirecrawlSource.fetch",
             new=AsyncMock(return_value=[]),
