@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from app.sources.normalize import normalize
-from app.sources.thejobsapi import TheJobsApiSource, _search
+from app.sources.thejobsapi import TheJobsApiSource, _parse_job, _search
 
 POSTING = {
     "title": "Engineering Intern",
@@ -95,3 +95,16 @@ async def test_errors_stop_requests_without_exposing_the_key() -> None:
         pytest.raises(httpx.ReadTimeout),
     ):
         await TheJobsApiSource("test-only").fetch()
+
+
+@pytest.mark.parametrize("mode", ["remote", "hybrid", "onsite"])
+def test_explicit_work_arrangement_survives_normalization(mode: str) -> None:
+    job = _parse_job({**POSTING, "work_arrangement": mode, "remote": mode == "remote"})
+    assert job is not None
+    assert normalize(job)["work_mode"] == mode
+
+
+def test_missing_work_arrangement_does_not_imply_onsite() -> None:
+    job = _parse_job({**POSTING, "remote": False})
+    assert job is not None
+    assert job["work_mode"] is None

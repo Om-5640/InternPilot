@@ -32,6 +32,9 @@ def _parse_job(item: Any) -> RawPosting | None:
     url = item.get("url") or item.get("apply_url")
     if not isinstance(url, str) or len(url) > 2000 or not url.startswith("https://"):
         return None
+    work_mode = item.get("work_arrangement")
+    if work_mode not in ("remote", "hybrid", "onsite"):
+        work_mode = "remote" if item.get("remote") is True else None
     posted_at = item.get("posted_at")
     return {
         "title": title.strip(),
@@ -40,7 +43,7 @@ def _parse_job(item: Any) -> RawPosting | None:
         "source": "thejobsapi",
         "source_url": url,
         "location": str(place.get("label") or "United States")[:255],
-        "work_mode": "remote" if item.get("remote") is True else None,
+        "work_mode": work_mode,
         "stipend": None,
         "posted_at": posted_at if isinstance(posted_at, str) else None,
         "requirements": [],
